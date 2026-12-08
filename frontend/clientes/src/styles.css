@@ -1,0 +1,69 @@
+
+:root {
+  --app-bg: #f4f6f9;
+  --card-radius: 0.9rem;
+  --shadow-soft: 0 2px 12px rgba(30, 40, 60, 0.08);
+}
+
+body {
+  background-color: var(--app-bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+
+.card {
+  border: none;
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-soft);
+}
+
+.card-header {
+  border-radius: var(--card-radius) var(--card-radius) 0 0 !important;
+}
+
+.table thead th {
+  white-space: nowrap;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+.btn {
+  border-radius: 0.55rem;
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.35);
+}
+
+@media (max-width: 575.98px) {
+  .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+
+  .accion-principal,
+  .w-movil-100 {
+    width: 100%;
+  }
+
+  .table {
+    font-size: 0.9rem;
+  }
+
+  .table > :not(caption) > * > * {
+    padding: 0.5rem 0.65rem;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}

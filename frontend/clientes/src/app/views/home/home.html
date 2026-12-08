@@ -1,0 +1,50 @@
+<div class="container mt-4 mb-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8 col-xl-6">
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white py-2">
+                    <span class="fw-semibold"><i class="bi bi-house-door me-2"></i>Inicio</span>
+                </div>
+                <div class="card-body">
+                    <h1 class="h3 mb-3">¡Hola, {{ auth.usuario() }}!</h1>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-dark"
+                            (click)="validarSesion()"
+                            [disabled]="estadoValidacion() === 'validando'"
+                            [attr.aria-busy]="estadoValidacion() === 'validando'">
+                            @if (estadoValidacion() === 'validando') {
+                            <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                            Validando...
+                            } @else {
+                            <i class="bi bi-arrow-repeat me-1"></i> Validar mi sesión
+                            }
+                        </button>
+
+                        <button type="button" class="btn btn-outline-danger"
+                            (click)="cerrarSesion()">
+                            <i class="bi bi-box-arrow-right me-1"></i>Cerrar sesión
+                        </button>
+                    </div>
+
+                    @switch (estadoValidacion()) {
+                    @case ('valida') {
+                    <div class="alert alert-success mt-3 mb-0 py-2" role="alert" aria-live="polite">
+                        <i class="bi bi-check-circle me-1"></i>
+                        Sesión válida.
+                    </div>
+                    }
+                    @case ('invalida') {
+                    <div class="alert alert-warning mt-3 mb-0 py-2" role="alert" aria-live="polite">
+                        <i class="bi bi-exclamation-triangle me-1"></i>
+                        Sesión inválida o expirada. Redirigiendo al inicio de sesión...
+                    </div>
+                    }
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
